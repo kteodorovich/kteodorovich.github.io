@@ -58,7 +58,7 @@ body {
   flex-direction: column;
 
   width: 900px;
-  min-height: 100vh;
+  min-height: max(100vh, calc(900px * 11 / 8.5));
 
   margin: 0 auto;
   padding: 80px;
@@ -547,21 +547,7 @@ body {
    ========================================================================== */
 
 @media (max-width: 900px) {
-
-  .main-wrapper {
-    position: relative;
-    overflow: hidden;
-  }
-
   .main {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    min-height: auto;
-
-    transform: scale(calc(100vw / 900px));
-    transform-origin: top left;
+    min-height: calc(900px * 11 / 8.5);
   }
-
 }
