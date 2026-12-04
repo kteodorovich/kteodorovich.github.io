@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagpipe Tuning Simulator</title>
+<style>
+  body { margin: 0; padding: 8px; font-family: system-ui, sans-serif; }
+  .dtg { max-width: 620px; border: 1px solid #999; border-radius: 8px; overflow: hidden; background: #ececec; color: #111; }
+  .dtg-title { padding: 8px 12px; background: #d4d4d4; font-weight: 600; text-align: center; }
+  .dtg-body { padding: 12px; }
+  .dtg-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; margin-bottom: 18px; }
+  .dtg-name { flex: 0 0 115px; font-size: 14px; line-height: 26px; }
+  .dtg-slider { flex: 1 1 240px; text-align: center; }
+  .dtg-slider output { display: block; min-height: 1.3em; font-size: 14px; }
+  .dtg-slider input { width: 100%; }
+  .dtg button { padding: 5px 10px; cursor: pointer; }
+  .dtg .dtg-toggle { min-width: 60px; }
+  .dtg-footer { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dtg .dtg-stop-all { margin-left: auto; }
+  .dtg .dtg-toggle, .dtg .dtg-stop-all { color: #fff; border: 0; border-radius: 4px; background: #1e7b34; }
+  .dtg .dtg-stop-all { background: #767676; }
+  .dtg .dtg-stop-all.dtg-on { background: #b3261e; }
+  .dtg .dtg-toggle.dtg-on { background: #b3261e; }
+  .dtg-volume { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; }
+  .dtg-volume input { flex: 1; accent-color: #767676; }
+  .dtg-pipes { display: flex; justify-content: space-around; gap: 6px; }
+  .dtg-pipes .dtg-row { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+  .dtg-pipes .dtg-name, .dtg-pipes .dtg-slider { flex: none; }
+  .dtg-pipe svg { display: block; margin: 0 auto; width: 100px; height: 270px; overflow: hidden; }
+  .dtg-joint { cursor: ns-resize; touch-action: none; }
+  .dtg-pipe input { position: absolute; opacity: 0; width: 1px !important; pointer-events: none; }
+  .dtg-pipe input:focus-visible ~ svg .dtg-joint { filter: drop-shadow(0 0 3px #06c); }
+  .dtg-body { background: #1f3560; color: #fff; }
+  .dtg-chanter { display: block; width: 100%; height: auto; margin: 0 0 8px; }
+  .dtg-drones .dtg-row { align-items: flex-start; }
+  .dtg-drones .dtg-name, .dtg-drones button { margin-top: 17px; }
+  .dtg-top { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .dtg .dtg-top button { flex: 1 1 160px; margin: 0; padding: 20px 8px; font-size: 24px; font-weight: 700; }
+  .dtg .dtg-row button { box-sizing: border-box; width: 96px; height: 32px; padding: 0; border: 0; border-radius: 8px; }
+  .dtg .dtg-name { font-weight: 700; }
+  .dtg .dtg-stop-all:disabled { cursor: default; }
+  .dtg .dtg-top button { padding: 14px 8px; font-size: 20px; border: 0; border-radius: 8px; }
+  .dtg-title { background: #14233f; color: #efefef; }
+  .dtg .dtg-calibrate, .dtg .dtg-random-all { background: #efefef; color: #000; }
+</style>
+</head>
+<body>
+
+<div class="dtg" id="dtg">
+  <div class="dtg-title">Drone Tuning Ear Trainer</div>
+  <div class="dtg-body">
+    <label class="dtg-volume">Volume
+      <input type="range" min="0" max="100" value="33">
+    </label>
+    <div class="dtg-top">
+      <button type="button" class="dtg-calibrate">Tune</button>
+      <button type="button" class="dtg-random-all">Randomize All</button>
+      <button type="button" class="dtg-stop-all" disabled>Stop All</button>
+    </div>
+    <svg class="dtg-chanter" viewBox="0 0 1353 134" role="img" aria-label="Chanter">
+      <g fill="#222">
+        <path d="M0 0 H45 C80 0 104 28 104 67 C104 106 80 134 45 134 H0 Z"/>
+        <rect x="96" y="38" width="26" height="58" rx="6"/>
+        <path d="M112 41 L112 41 L175 43 L330 44 L520 41 L720 38 L870 35 L1000 32 L1100 27 L1160 22 L1222 15 L1222 119 L1160 112 L1100 107 L1000 102 L870 99 L720 96 L520 93 L330 90 L175 91 L112 93 Z"/>
+        <rect x="1218" y="2" width="135" height="130" rx="10"/>
+      </g>
+      <g fill="#1f3560"><circle cx="255" cy="67" r="10"/><circle cx="338" cy="67" r="11"/><circle cx="424" cy="67" r="14"/><circle cx="536" cy="67" r="13"/><circle cx="617" cy="67" r="15"/><circle cx="734" cy="67" r="15"/><circle cx="867" cy="67" r="17"/><ellipse cx="1090" cy="30" rx="12" ry="4"/><ellipse cx="1090" cy="104" rx="12" ry="4"/></g>
+    </svg>
+    <div class="dtg-drones"></div>
+    <div class="dtg-pipes"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const LOW_A = 480;
+  const ERROR_RANGE = 0.001;   // +/- 0.1%
+  const VOLUME = 0.2;          // per drone; four together stay below clipping
+  const root = document.getElementById('dtg');
+  const volume = root.querySelector('.dtg-volume input');
+  let ctx = null;
+  let master = null;
+
+  // slider at 80 is unity gain; 100 is the loudest without clipping
+  const masterLevel = () => volume.value / 80;
+
+  // Browsers only allow audio to begin after a user action
+  function audio() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = masterLevel();
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  // red while any drone is playing, gray when all are stopped
+  function updateStopAll() {
+    const stopAll = root.querySelector('.dtg-stop-all');
+    const anyPlaying = !!root.querySelector('.dtg-toggle.dtg-on');
+    stopAll.classList.toggle('dtg-on', anyPlaying);
+    stopAll.disabled = !anyPlaying;
+  }
+
+  const box = (x, y, w, h, fill) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  // Zoomed, draggable view of a tuning joint. Pulling the top section up
+  // lowers the pitch; pushing it down raises it.
+  function drawJoint(row, slider, min, max) {
+    const TRAVEL = 80;
+    const HIGHEST = 60;                   // bottom edge when fully flat
+    const inTune = HIGHEST + TRAVEL / 2;
+    const stripes = (x, from, to, w, step, color) => {
+      let out = '';
+      for (let y = from; y < to; y += step) out += box(x, y, w, 1.5, color);
+      return out;
+    };
+      '<path d="M0 14 Q-9 11 -11 0 M0 14 Q9 11 11 0"/></g>';
+
+    // silver tuning pin: yellow hemp above the in-tune point, engraving below
+    const pin =
+      box(34, 0, 32, 181, '#c0c5cc') +
+      box(34, 0, 32, inTune + 14, '#ffd21f') +
+      stripes(34, 3, inTune + 14, 32, 5, '#b8900a');
+
+    // fixed lower section: rounded ivory mount, stepped neck, combed wood
+    const lower =
+      box(23, 236, 54, 34, '#222') +
+      '<g fill="#ecd9a4" stroke="#3f4650" stroke-width="2"><rect x="15" y="218" width="70" height="20" rx="4"/>' +
+      '<rect x="1" y="180" width="98" height="42" rx="19"/></g>';
+
+    // moving top section: black wood and silver ferrule
+    const ferrule = HIGHEST - 50;
+    const upper =
+      box(11, -100, 78, ferrule + 100, '#222') +
+      // outlined so the end of the top joint stands out from the tuning slide
+      `<rect x="12" y="${ferrule}" width="76" height="49" fill="#c0c5cc" stroke="#3f4650" stroke-width="2"/>`;
+
+    row.classList.add('dtg-pipe');
+    row.querySelector('.dtg-slider').insertAdjacentHTML('beforeend',
+      '<svg viewBox="0 0 100 270" aria-hidden="true">' + pin + lower +
+      '<g class="dtg-joint">' + upper + '</g></svg>');
+    const joint = row.querySelector('.dtg-joint');
+    let startY = null, startValue = 0;
+
+    joint.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      joint.setPointerCapture(e.pointerId);
+      startY = e.clientY;
+      startValue = Number(slider.value);
+    });
+    joint.addEventListener('pointermove', e => {
+      if (startY === null) return;
+      slider.value = startValue + (e.clientY - startY) / TRAVEL * (max - min);
+      slider.dispatchEvent(new Event('input'));
+    });
+    ['pointerup', 'pointercancel'].forEach(type =>
+      joint.addEventListener(type, () => { startY = null; }));
+
+    return f => {
+      const position = (f - min) / (max - min);
+      joint.setAttribute('transform', `translate(0 ${position * TRAVEL})`);
+    };
+  }
+
+  function makeDrone(name, base) {
+    const min = base - base * ERROR_RANGE;
+    const max = base + base * ERROR_RANGE;
+    let frequency, osc = null, gain = null, playing = false;
+
+    const row = document.createElement('div');
+    row.className = 'dtg-row';
+    row.innerHTML =
+      '<span class="dtg-name"></span>' +
+      '<div class="dtg-slider"><output></output>' +
+      '<input type="range" step="0.01"></div>' +
+      '<button type="button" class="dtg-toggle">Start</button>' +
+      '<button type="button">Randomize</button>';
+    const isPipe = name !== 'Chanter (Low A)';
+    root.querySelector(isPipe ? '.dtg-pipes' : '.dtg-drones').appendChild(row);
+
+    row.querySelector('.dtg-name').textContent = name;
+    const label = row.querySelector('output');
+    const slider = row.querySelector('input');
+    const [toggle, random] = row.querySelectorAll('button');
+    slider.min = min.toFixed(2);
+    slider.max = max.toFixed(2);
+    slider.setAttribute('aria-label', name + ' tuning');
+    const moveJoint = isPipe ? drawJoint(row, slider, min, max) : null;
+
+    function updateLabel() {
+      label.textContent = frequency.toFixed(2) + ' Hz';
+      if (moveJoint) moveJoint(frequency);
+      slider.setAttribute('aria-valuetext', frequency.toFixed(2) + ' hertz');
+    }
+
+    function setFrequency(f) {
+      frequency = f;
+      if (osc) osc.frequency.setValueAtTime(f, ctx.currentTime);
+      updateLabel();
+    }
+
+    function randomize() {
+      slider.value = (min + Math.random() * (max - min)).toFixed(2);
+      setFrequency(Number(slider.value));
+    }
+
+    function calibrate() {
+      slider.value = base.toFixed(2);
+      setFrequency(base);
+    }
+
+    slider.addEventListener('input', () => setFrequency(Number(slider.value)));
+    random.addEventListener('click', randomize);
+
+    function stop() {
+      if (!playing) return;
+      playing = false;
+      gain.gain.setTargetAtTime(0, ctx.currentTime, 0.01);
+      toggle.textContent = 'Start';
+      toggle.classList.remove('dtg-on');
+      updateStopAll();
+    }
+
+    toggle.addEventListener('click', () => {
+      const ac = audio();
+      if (!osc) {
+        osc = ac.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = frequency;
+        gain = ac.createGain();
+        gain.gain.value = 0;
+        osc.connect(gain).connect(master);
+        osc.start();
+      }
+      playing = !playing;
+      // short fade to avoid clicks
+      gain.gain.setTargetAtTime(playing ? VOLUME : 0, ac.currentTime, 0.01);
+      toggle.textContent = playing ? 'Stop' : 'Start';
+      toggle.classList.toggle('dtg-on', playing);
+      updateStopAll();
+    });
+
+    randomize();
+    return { stop, randomize, calibrate };
+  }
+
+  const drones = [
+    makeDrone('Chanter (Low A)', LOW_A),
+    makeDrone('Tenor', LOW_A / 2),
+    makeDrone('Tenor', LOW_A / 2),
+    makeDrone('Bass', LOW_A / 4)
+  ];
+
+  root.querySelector('.dtg-stop-all').addEventListener('click', () => drones.forEach(d => d.stop()));
+  root.querySelector('.dtg-random-all').addEventListener('click', () => drones.forEach(d => d.randomize()));
+
+  volume.addEventListener('input', () => {
+    if (master) master.gain.setTargetAtTime(masterLevel(), ctx.currentTime, 0.01);
+  });
+
+  root.querySelector('.dtg-calibrate').addEventListener('click', () => drones.forEach(d => d.calibrate()));
+})();
+</script>
+</body>
+</html>

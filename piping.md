@@ -2,7 +2,7 @@
 layout: default
 title: Piping
 permalink: /piping/
-last_modified: 2026-11-16
+last_modified: 2026-12-04
 ---
 <div class="piping">
     <p>
@@ -11,19 +11,19 @@ last_modified: 2026-11-16
     </p>
     <div class="figure-grid">
         <figure>
-            <img src="{{ '/attachments/redding.jpg' | relative_url }}" alt="Piping at a competition in Redding" width="300" height="200" loading="lazy">
+            <img src="{{ '/attachments/redding.jpg' | relative_url }}" alt="Redding 2026 awards ceremony" width="300" height="200" loading="lazy">
             <figcaption>Redding 2026</figcaption>
         </figure>
         <figure>
-            <img src="{{ '/attachments/pleasanton.jpg' | relative_url }}" alt="Piping at a competition in Pleasanton" width="300" height="200" loading="lazy">
+            <img src="{{ '/attachments/pleasanton.jpg' | relative_url }}" alt="Group photo from Pleasanton 2026" width="300" height="200" loading="lazy">
             <figcaption>Pleasanton 2025</figcaption>
         </figure>
         <figure>
-            <img src="{{ '/attachments/costa-mesa.jpg' | relative_url }}" alt="Piping at a competition in Costa Mesa" width="300" height="200" loading="lazy">
+            <img src="{{ '/attachments/costa-mesa.jpg' | relative_url }}" alt="PCPB group photo from Costa Mesa 2026" width="300" height="200" loading="lazy">
             <figcaption>Costa Mesa 2026</figcaption>
         </figure>
         <figure>
-            <img src="{{ '/attachments/playing.jpg' | relative_url }}" alt="Playing bagpipes at Redding" width="300" height="200" loading="lazy">
+            <img src="{{ '/attachments/playing.jpg' | relative_url }}" alt="Competing at Redding 2026" width="300" height="200" loading="lazy">
             <figcaption>Redding 2026</figcaption>
         </figure>
     </div>

@@ -400,7 +400,19 @@ body {
   border: 1px solid #ccc;
 }
 
+.tuning-container {
+  width: 400px;
+  height: 460px;
+  position: relative;
+}
 
+.tuning-container iframe {
+  width: 160%;
+  height: 160%;
+  border: 0;
+  transform: scale(0.625);
+  transform-origin: 0 0;
+}
 /* ==========================================================================
    Table of Contents
    ========================================================================== */
