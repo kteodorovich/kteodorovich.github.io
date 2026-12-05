@@ -19,7 +19,7 @@
   .dtg-footer { display: flex; flex-wrap: wrap; gap: 6px; }
   .dtg .dtg-stop-all { margin-left: auto; }
   .dtg .dtg-toggle, .dtg .dtg-stop-all { color: #fff; border: 0; border-radius: 4px; background: #1e7b34; }
-  .dtg .dtg-stop-all { background: #767676; }
+  .dtg .dtg-stop-all { background: #1e7b34; }
   .dtg .dtg-stop-all.dtg-on { background: #b3261e; }
   .dtg .dtg-toggle.dtg-on { background: #b3261e; }
   .dtg-volume { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; }
@@ -39,7 +39,6 @@
   .dtg .dtg-top button { flex: 1 1 160px; margin: 0; padding: 20px 8px; font-size: 24px; font-weight: 700; }
   .dtg .dtg-row button { box-sizing: border-box; width: 96px; height: 32px; padding: 0; border: 0; border-radius: 8px; }
   .dtg .dtg-name { font-weight: 700; }
-  .dtg .dtg-stop-all:disabled { cursor: default; }
   .dtg .dtg-top button { padding: 14px 8px; font-size: 20px; border: 0; border-radius: 8px; }
   .dtg-title { background: #14233f; color: #efefef; }
   .dtg .dtg-calibrate, .dtg .dtg-random-all { background: #efefef; color: #000; }
@@ -76,6 +75,49 @@
       white-space: nowrap;
     }
   }
+
+  .dtg-labels { display: block; margin: 0 auto; border: 0; border-radius: 8px; background: #efefef; color: #000; }
+  .dtg .dtg-labels { padding: 8px 16px; }
+  .dtg.dtg-hide-freq .dtg-slider output { visibility: hidden; }
+  .dtg-note { display: block; width: 100%; max-width: 90px; margin-top: 2px; font: inherit; font-weight: 400; color: #000; background: #efefef; border: 0; border-radius: 6px; }
+  .dtg-drones .dtg-row .dtg-name { margin-top: 6px; }
+
+  /* "Chanter", note dropdown, slider and buttons share one row */
+  .dtg .dtg-drones .dtg-row { flex-wrap: nowrap; align-items: flex-start; gap: 6px; }
+  .dtg .dtg-drones .dtg-name { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; height: 32px; margin-top: 17px; white-space: nowrap; }
+  .dtg .dtg-drones .dtg-note { width: auto; max-width: none; margin: 0; height: 28px; }
+  .dtg .dtg-drones .dtg-slider { flex: 1 1 0; min-width: 0; }
+  @media (max-width: 480px) {
+    .dtg .dtg-drones .dtg-row { gap: 3px; }
+    .dtg .dtg-drones .dtg-name { gap: 3px; font-size: 11px; }
+    .dtg .dtg-drones .dtg-note { width: 62px; font-size: 11px; }
+    .dtg .dtg-drones .dtg-row button { flex: 0 0 auto; width: auto; padding: 0 4px; font-size: 10px; }
+  }
+  .dtg .dtg-drones .dtg-note { background: #14233f; color: #fff; color-scheme: dark; border: 1px solid #6f7fa6; }
+  .dtg-chanter .dtg-lit { fill: #ffd21f; }
+  .dtg-chanter .dtg-thumb { display: none; }
+  .dtg-chanter .dtg-thumb.dtg-lit { display: inline; }
+  /* High A: the chanter is seen from the back, front finger holes are hidden; side holes and all tape still show */
+  .dtg-chanter.dtg-back [data-note]:not(.dtg-thumb):not([data-note="Low G"]) { display: none; }
+  .dtg-tape { fill: #131313; }
+  .dtg-pipes .dtg-row { flex: 1 1 0; min-width: 0; }
+  .dtg-pipes .dtg-slider { width: 100%; max-width: 124px; }
+  .dtg-stage { position: relative; }
+  .dtg-pipe .dtg-stage svg { width: 100%; height: auto; }
+  .dtg-nudge { position: absolute; right: 0; display: flex; flex-direction: column; gap: 2px; transform: translateY(-50%); }
+  .dtg .dtg-row .dtg-nudge button { width: 20px; height: 20px; padding: 0; font-size: 15px; line-height: 1; border: 0; background: transparent; color: #fff; touch-action: manipulation; }
+  .dtg-low-a { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; }
+  .dtg-low-a input { width: 68px; padding: 4px 6px; font: inherit; color: #fff; color-scheme: dark; background: #14233f; border: 1px solid #6f7fa6; border-radius: 6px; }
+  /* volume and Low A share one row */
+  .dtg-settings { display: flex; align-items: center; gap: 24px; margin-bottom: 14px; }
+  .dtg-settings .dtg-volume { flex: 1; min-width: 0; margin: 0; }
+  .dtg-settings .dtg-volume input { min-width: 0; }
+  .dtg-settings .dtg-low-a { margin: 0; white-space: nowrap; }
+  @media (max-width: 480px) { .dtg-settings { gap: 12px; } .dtg-settings .dtg-low-a { gap: 4px; } .dtg-settings .dtg-low-a input { width: 60px; } }
+  /* frequency labels: on/off switch */
+  .dtg .dtg-labels { display: flex; align-items: center; gap: 10px; margin: 4px auto 0; padding: 6px 4px; background: none; color: #fff; border: 0; font: inherit; font-size: 14px; }
+  .dtg-labels::after { content: ""; width: 40px; height: 22px; border-radius: 11px; background: radial-gradient(circle at 11px 11px, #fff 8px, transparent 8.5px) no-repeat, #767676; transition: background-position .15s, background-color .15s; }
+  .dtg-labels[aria-checked="true"]::after { background-color: #1e7b34; background-position: 18px 0; }
 </style>
 </head>
 <body>
@@ -83,13 +125,18 @@
 <div class="dtg" id="dtg">
   <div class="dtg-title">Bagpipe Tuning Simulator</div>
   <div class="dtg-body">
+    <div class="dtg-settings">
     <label class="dtg-volume">Volume
       <input type="range" min="0" max="100" value="33">
     </label>
+    <label class="dtg-low-a">Low A
+      <input type="number" min="440" max="500" step="0.1" value="480"> Hz
+    </label>
+    </div>
     <div class="dtg-top">
-      <button type="button" class="dtg-calibrate">Tune</button>
+      <button type="button" class="dtg-calibrate">Fix Tuning</button>
       <button type="button" class="dtg-random-all">Randomize All</button>
-      <button type="button" class="dtg-stop-all" disabled>Stop All</button>
+      <button type="button" class="dtg-stop-all">Start All</button>
     </div>
     <svg class="dtg-chanter" viewBox="0 0 1353 134" role="img" aria-label="Chanter">
       <g fill="#222">
@@ -98,19 +145,29 @@
         <path d="M112 41 L112 41 L175 43 L330 44 L520 41 L720 38 L870 35 L1000 32 L1100 27 L1160 22 L1222 15 L1222 119 L1160 112 L1100 107 L1000 102 L870 99 L720 96 L520 93 L330 90 L175 91 L112 93 Z"/>
         <rect x="1218" y="2" width="135" height="130" rx="10"/>
       </g>
-      <g fill="#1f3560"><circle cx="255" cy="67" r="10"/><circle cx="338" cy="67" r="11"/><circle cx="424" cy="67" r="14"/><circle cx="536" cy="67" r="13"/><circle cx="617" cy="67" r="15"/><circle cx="734" cy="67" r="15"/><circle cx="867" cy="67" r="17"/><ellipse cx="1090" cy="30" rx="12" ry="4"/><ellipse cx="1090" cy="104" rx="12" ry="4"/></g>
+      <g fill="#080808" stroke="#484848" stroke-width="3"><circle data-note="High G" cx="255" cy="67" r="10"/><circle data-note="F" cx="338" cy="67" r="11"/><circle data-note="E" cx="424" cy="67" r="14"/><circle data-note="D" cx="536" cy="67" r="13"/><circle data-note="C" cx="617" cy="67" r="15"/><circle data-note="B" cx="734" cy="67" r="15"/><circle data-note="Low A" cx="867" cy="67" r="17"/><ellipse data-note="Low G" cx="1090" cy="30" rx="12" ry="4"/><ellipse data-note="Low G" cx="1090" cy="104" rx="12" ry="4"/><circle class="dtg-thumb" data-note="High A" cx="175" cy="67" r="12"/></g>
     </svg>
     <div class="dtg-drones"></div>
     <div class="dtg-pipes"></div>
+    <button type="button" class="dtg-labels" role="switch" aria-checked="true">Frequency Labels</button>
   </div>
 </div>
 
 <script>
 (function () {
   const LOW_A = 480;
-  const ERROR_RANGE = 0.001;   // +/- 0.1%
+  const ERROR_RANGE = 0.01;    // +/- 1%
+  // How much of a hole the tape covers at the lowest pitch (0.5 = half)
+  const TAPE_MAX_COVER = 0.5;
   const VOLUME = 0.2;          // per drone; four together stay below clipping
+  // Highland pipe chanter notes as just-intonation ratios to Low A
+  const NOTES = [
+    ['Low G', 7 / 8], ['Low A', 1], ['B', 9 / 8], ['C', 5 / 4], ['D', 4 / 3],
+    ['E', 3 / 2], ['F', 5 / 3], ['High G', 7 / 4], ['High A', 2]
+  ];
   const root = document.getElementById('dtg');
+  const lowAInput = root.querySelector('.dtg-low-a input');
+  let lowA = LOW_A;             // current pitch of Low A
   const volume = root.querySelector('.dtg-volume input');
   let ctx = null;
   let master = null;
@@ -130,19 +187,19 @@
     return ctx;
   }
 
-  // red while any drone is playing, gray when all are stopped
+  // red "Stop All" while anything is playing, otherwise green "Start All"
   function updateStopAll() {
     const stopAll = root.querySelector('.dtg-stop-all');
     const anyPlaying = !!root.querySelector('.dtg-toggle.dtg-on');
     stopAll.classList.toggle('dtg-on', anyPlaying);
-    stopAll.disabled = !anyPlaying;
+    stopAll.textContent = anyPlaying ? 'Stop All' : 'Start All';
   }
 
   const box = (x, y, w, h, fill) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
   // Zoomed, draggable view of a tuning joint. Pulling the top section up
   // lowers the pitch; pushing it down raises it.
-  function drawJoint(row, slider, min, max) {
+  function drawJoint(row, slider) {
     const TRAVEL = 80;
     const HIGHEST = 60;                   // bottom edge when fully flat
     const inTune = HIGHEST + TRAVEL / 2;
@@ -174,8 +231,20 @@
 
     row.classList.add('dtg-pipe');
     row.querySelector('.dtg-slider').insertAdjacentHTML('beforeend',
-      '<svg viewBox="0 0 100 270" aria-hidden="true">' + pin + lower +
-      '<g class="dtg-joint">' + upper + '</g></svg>');
+      '<div class="dtg-stage">' +
+      '<svg viewBox="-12 0 124 270" aria-hidden="true">' + pin + lower +
+      '<g class="dtg-joint">' + upper + '</g></svg>' +
+      // fine tuning: the arrows move the joint the way they point
+      '<div class="dtg-nudge">' +
+      '<button type="button" data-step="-0.01" aria-label="Joint up one tick (lower pitch)">&#9650;</button>' +
+      '<button type="button" data-step="0.01" aria-label="Joint down one tick (higher pitch)">&#9660;</button>' +
+      '</div></div>');
+    const nudge = row.querySelector('.dtg-nudge');
+    nudge.querySelectorAll('button').forEach(button =>
+      button.addEventListener('click', () => {
+        slider.value = (Number(slider.value) + Number(button.dataset.step)).toFixed(2);
+        slider.dispatchEvent(new Event('input'));
+      }));
     const joint = row.querySelector('.dtg-joint');
     let startY = null, startValue = 0;
 
@@ -187,21 +256,55 @@
     });
     joint.addEventListener('pointermove', e => {
       if (startY === null) return;
-      slider.value = startValue + (e.clientY - startY) / TRAVEL * (max - min);
+      slider.value = startValue + (e.clientY - startY) / TRAVEL * (slider.max - slider.min);
       slider.dispatchEvent(new Event('input'));
     });
     ['pointerup', 'pointercancel'].forEach(type =>
       joint.addEventListener(type, () => { startY = null; }));
 
     return f => {
-      const position = (f - min) / (max - min);
+      const position = (f - slider.min) / (slider.max - slider.min);
       joint.setAttribute('transform', `translate(0 ${position * TRAVEL})`);
+      // keep the arrows level with the bottom of the top joint
+      nudge.style.top = (HIGHEST + position * TRAVEL) / 270 * 100 + '%';
     };
   }
 
+  // One piece of tape per note: [x of hole, hole radius, half width of chanter there]
+  const TAPE_SPOTS = {
+    'Low G': [1090, 12, 40], 'Low A': [867, 17, 32], 'B': [734, 15, 29],
+    'C': [617, 15, 28], 'D': [536, 13, 26], 'E': [424, 14, 25],
+    'F': [338, 11, 23], 'High G': [255, 10, 23], 'High A': [175, 12, 24]
+  };
+  const TAPE_WIDTH = 36;
+  const tapes = {};
+  for (const [note, [x, r, half]] of Object.entries(TAPE_SPOTS)) {
+    const tape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    tape.setAttribute('class', 'dtg-tape');
+    tape.setAttribute('data-tape', note);
+    tape.setAttribute('y', 67 - half);
+    tape.setAttribute('width', TAPE_WIDTH);
+    tape.setAttribute('height', half * 2);
+    root.querySelector('.dtg-chanter').appendChild(tape);
+    tapes[note] = tape;
+  }
+
+  // detune is frequency / correct frequency. Highest pitch: tape just clear
+  // of the hole. Lowest: tape covers TAPE_MAX_COVER of it.
+  function moveTape(note, detune) {
+    const [x, r] = TAPE_SPOTS[note];
+    const flatness = (1 + ERROR_RANGE - detune) / (2 * ERROR_RANGE);
+    const tapeEdge = x - r + flatness * TAPE_MAX_COVER * 2 * r;
+    tapes[note].setAttribute('x', tapeEdge - TAPE_WIDTH);
+  }
+  const randomDetune = () => 1 + (Math.random() * 2 - 1) * ERROR_RANGE;
+
   function makeDrone(name, base) {
-    const min = base - base * ERROR_RANGE;
-    const max = base + base * ERROR_RANGE;
+    let ratio = base / LOW_A;     // correct pitch relative to Low A
+    let note = null;              // chanter only: the selected note
+    const detunes = {};           // chanter only: tuning of every note
+    let min = base - base * ERROR_RANGE;
+    let max = base + base * ERROR_RANGE;
     let frequency, osc = null, gain = null, playing = false;
 
     const row = document.createElement('div');
@@ -212,26 +315,32 @@
       '<input type="range" step="0.01"></div>' +
       '<button type="button" class="dtg-toggle">Start</button>' +
       '<button type="button">Randomize</button>';
-    const isPipe = name !== 'Chanter (Low A)';
+    const isPipe = name !== 'Chanter';
     root.querySelector(isPipe ? '.dtg-pipes' : '.dtg-drones').appendChild(row);
 
     row.querySelector('.dtg-name').textContent = name;
     const label = row.querySelector('output');
     const slider = row.querySelector('input');
-    const [toggle, random] = row.querySelectorAll('button');
+    const [toggle, random] = row.querySelectorAll(':scope > button');
     slider.min = min.toFixed(2);
     slider.max = max.toFixed(2);
     slider.setAttribute('aria-label', name + ' tuning');
-    const moveJoint = isPipe ? drawJoint(row, slider, min, max) : null;
+    const moveJoint = isPipe ? drawJoint(row, slider) : null;
 
     function updateLabel() {
       label.textContent = frequency.toFixed(2) + ' Hz';
       if (moveJoint) moveJoint(frequency);
-      slider.setAttribute('aria-valuetext', frequency.toFixed(2) + ' hertz');
+      // screen readers shouldn't announce hidden values
+      slider.setAttribute('aria-valuetext',
+        root.classList.contains('dtg-hide-freq') ? 'hidden' : frequency.toFixed(2) + ' hertz');
     }
 
     function setFrequency(f) {
       frequency = f;
+      if (note) {
+        detunes[note] = f / base;
+        moveTape(note, detunes[note]);
+      }
       if (osc) osc.frequency.setValueAtTime(f, ctx.currentTime);
       updateLabel();
     }
@@ -241,7 +350,63 @@
       setFrequency(Number(slider.value));
     }
 
+    // Chanter only: choose which note it plays, keeping the same relative tuning
+    if (!isPipe) {
+      const select = document.createElement('select');
+      select.className = 'dtg-note';
+      select.setAttribute('aria-label', 'Chanter note');
+      // listed highest first
+      NOTES.slice().reverse().forEach(([note, ratio]) =>
+        select.add(new Option(note, ratio, ratio === 1, ratio === 1)));
+      row.querySelector('.dtg-name').appendChild(select);
+      NOTES.forEach(([n]) => {
+        detunes[n] = randomDetune();
+        moveTape(n, detunes[n]);
+      });
+      const lightHole = () => {
+        note = select.options[select.selectedIndex].text;
+        root.querySelector('.dtg-chanter').classList.toggle('dtg-back', note === 'High A');
+        root.querySelectorAll('.dtg-chanter [data-note]').forEach(hole =>
+          hole.classList.toggle('dtg-lit', hole.dataset.note === note));
+      };
+      lightHole();
+      select.addEventListener('change', () => {
+        lightHole();
+        ratio = Number(select.value);
+        // each note keeps its own tuning
+        retune(lowA * ratio, detunes[note]);
+      });
+    }
+
+    // "all" buttons also reach the chanter notes that aren't selected
+    function setOtherNotes(detuneFor) {
+      Object.keys(detunes).filter(n => n !== note).forEach(n => {
+        detunes[n] = detuneFor();
+        moveTape(n, detunes[n]);
+      });
+    }
+
+    function randomizeAll() {
+      setOtherNotes(randomDetune);
+      randomize();
+    }
+
+    // move this pipe to a new correct pitch, keeping it as sharp or flat as before
+    function retune(newBase, detune) {
+      base = newBase;
+      min = base - base * ERROR_RANGE;
+      max = base + base * ERROR_RANGE;
+      slider.min = min.toFixed(2);
+      slider.max = max.toFixed(2);
+      slider.value = (base * detune).toFixed(2);
+      setFrequency(Number(slider.value));
+    }
+
+    // call after lowA changes
+    const followLowA = () => retune(lowA * ratio, frequency / base);
+
     function calibrate() {
+      setOtherNotes(() => 1);
       slider.value = base.toFixed(2);
       setFrequency(base);
     }
@@ -278,21 +443,41 @@
     });
 
     randomize();
-    return { stop, randomize, calibrate };
+    const start = () => { if (!playing) toggle.click(); };
+    return { followLowA, start, stop, randomizeAll, calibrate, updateLabel };
   }
 
   const drones = [
-    makeDrone('Chanter (Low A)', LOW_A),
+    makeDrone('Chanter', LOW_A),
     makeDrone('Tenor', LOW_A / 2),
     makeDrone('Tenor', LOW_A / 2),
     makeDrone('Bass', LOW_A / 4)
   ];
 
-  root.querySelector('.dtg-stop-all').addEventListener('click', () => drones.forEach(d => d.stop()));
-  root.querySelector('.dtg-random-all').addEventListener('click', () => drones.forEach(d => d.randomize()));
+  root.querySelector('.dtg-stop-all').addEventListener('click', () => {
+    const anyPlaying = !!root.querySelector('.dtg-toggle.dtg-on');
+    drones.forEach(d => anyPlaying ? d.stop() : d.start());
+  });
+  root.querySelector('.dtg-random-all').addEventListener('click', () => drones.forEach(d => d.randomizeAll()));
 
   volume.addEventListener('input', () => {
     if (master) master.gain.setTargetAtTime(masterLevel(), ctx.currentTime, 0.01);
+  });
+
+  root.querySelector('.dtg-labels').addEventListener('click', () => {
+    const hidden = root.classList.toggle('dtg-hide-freq');
+    root.querySelector('.dtg-labels').setAttribute('aria-checked', String(!hidden));
+    drones.forEach(d => d.updateLabel());
+  });
+
+  lowAInput.addEventListener('change', () => {
+    const typed = parseFloat(lowAInput.value);
+    // keep within limits; an empty box goes back to the last value
+    if (Number.isFinite(typed)) {
+      lowA = Math.min(Number(lowAInput.max), Math.max(Number(lowAInput.min), typed));
+    }
+    lowAInput.value = lowA;
+    drones.forEach(d => d.followLowA());
   });
 
   root.querySelector('.dtg-calibrate').addEventListener('click', () => drones.forEach(d => d.calibrate()));
